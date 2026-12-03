@@ -1,72 +1,79 @@
-<footer class="dls-footer">
-  <div class="container-dls">
-    <!-- Top CTA Banner -->
-    <div style="background-color: var(--dls-surface-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 1.25rem; padding: 2.5rem; margin-bottom: 4rem; display: flex; flex-direction: column; gap: 1.5rem; justify-content: space-between; align-items: flex-start;">
-      <div>
-        <span class="dls-badge dls-badge-silver dls-badge-sm" style="margin-bottom: 0.75rem;">LET'S BUILD</span>
-        <h2 style="font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">
-          Have a project in mind? Let's talk.
-        </h2>
-      </div>
-      {{ partial "dls/button.html" (dict "text" "Get a Quote" "url" "/get-quote/" "variant" "primary" "size" "lg" "arrow" true) }}
-    </div>
-
-    <!-- 4-Column Footer Links Grid -->
-    <div class="dls-grid-4" style="padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
-      <!-- Col 1: Brand Info -->
-      <div>
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-          <img src="{{ .Site.Params.logo }}" alt="DevHorizon" style="height: 2rem; width: auto;">
-          <span style="font-weight: 800; font-size: 1rem; color: #FFFFFF;">DEVHORIZON</span>
-        </div>
-        <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.6; max-width: 280px;">
+{{- $servicesSection := .Site.GetPage "/services" -}}
+<footer class="dh-footer">
+  <div class="dh-container dh-footer-container">
+    <div class="dh-footer-grid">
+      <!-- Col 1: Brand -->
+      <div class="dh-footer-brand">
+        <a href="/" class="dh-footer-logo">
+          <img src="{{ .Site.Params.logo | default "/assets/devhorizon-emblem-transparent.png" }}" alt="DevHorizon Emblem" class="dh-footer-emblem">
+          <span class="dh-footer-wordmark">DevHorizon</span>
+          <span class="dh-footer-sub">TECHNOLOGIES</span>
+        </a>
+        <p class="dh-footer-tagline">
           Premier technology and digital engineering firm delivering reliable, high-performance web, mobile, and cloud platforms.
         </p>
       </div>
 
-      <!-- Col 2: Quick Links -->
-      <div>
-        <h4 style="font-size: 0.8125rem; font-weight: 700; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Navigation</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8125rem; color: var(--dls-text-muted);">
-          <li><a href="/" style="transition: color 0.2s;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='var(--dls-text-muted)'">Home</a></li>
-          <li><a href="/services/" style="transition: color 0.2s;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='var(--dls-text-muted)'">Services</a></li>
-          <li><a href="/projects/" style="transition: color 0.2s;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='var(--dls-text-muted)'">Projects</a></li>
-          <li><a href="/about/" style="transition: color 0.2s;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='var(--dls-text-muted)'">About Us</a></li>
-          <li><a href="/careers/" style="transition: color 0.2s;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='var(--dls-text-muted)'">Careers</a></li>
-          <li><a href="/privacy/" style="transition: color 0.2s;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='var(--dls-text-muted)'">Privacy Policy</a></li>
+      <!-- Col 2: Explore -->
+      <div class="dh-footer-col">
+        <h4 class="dh-footer-heading">EXPLORE</h4>
+        <ul class="dh-footer-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/services/">Services</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Services -->
-      <div>
-        <h4 style="font-size: 0.8125rem; font-weight: 700; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Core Solutions</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8125rem; color: var(--dls-text-muted);">
-          <li>Custom Software Development</li>
-          <li>Web & Mobile Applications</li>
-          <li>AI & Process Automation</li>
-          <li>Cloud & DevOps Architecture</li>
-          <li>UI/UX Product Engineering</li>
+      <!-- Col 3: Core Solutions -->
+      <div class="dh-footer-col">
+        <h4 class="dh-footer-heading">CORE SOLUTIONS</h4>
+        <ul class="dh-footer-list">
+          {{- if and $servicesSection $servicesSection.Sections -}}
+            {{- range $servicesSection.Sections.ByWeight -}}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{- end -}}
+          {{- else -}}
+            <li><a href="/services/custom-web-development/">Custom Web Development</a></li>
+            <li><a href="/services/mobile-app-development/">Mobile App Development</a></li>
+            <li><a href="/services/ai-automation-ml/">AI Automation &amp; ML</a></li>
+            <li><a href="/services/cloud-devops-infrastructure/">Cloud &amp; DevOps Infrastructure</a></li>
+            <li><a href="/services/ui-ux-product-strategy/">UI/UX &amp; Product Strategy</a></li>
+            <li><a href="/services/sla-platform-support/">24/7 SLA &amp; Platform Support</a></li>
+          {{- end -}}
         </ul>
       </div>
 
-      <!-- Col 4: Corporate Office -->
-      <div>
-        <h4 style="font-size: 0.8125rem; font-weight: 700; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Get in Touch</h4>
-        <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.6;">
-          Bengaluru, Karnataka, India<br>
-          <a href="mailto:info@devhorizontech.com" style="color: var(--dls-platinum); text-decoration: underline;">info@devhorizontech.com</a>
+      <!-- Col 4: Get in Touch -->
+      <div class="dh-footer-col">
+        <h4 class="dh-footer-heading">GET IN TOUCH</h4>
+        <p class="dh-footer-contact-intro">
+          Ready to build or scale your digital infrastructure? Start an architectural dialogue with our engineering leads.
         </p>
+        <div class="dh-footer-contact-meta">
+          <div>
+            <div class="dh-footer-meta-label">DIRECT INQUIRIES</div>
+            <a href="mailto:{{ .Site.Params.email | default "support@devhorizontech.com" }}" class="dh-footer-meta-value">
+              {{ .Site.Params.email | default "support@devhorizontech.com" }}
+            </a>
+          </div>
+          <div>
+            <div class="dh-footer-meta-label">BENGALURU CAMPUS</div>
+            <p class="dh-footer-meta-address">
+              {{ .Site.Params.addressShort | default "DevHorizon Technologies Pvt Ltd, AB Complex, Hesaraghatta Rd, Vidyaranyapura, Bengaluru, Karnataka 560097" }}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Bottom Copyright -->
-    <div style="padding-top: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.75rem; color: var(--dls-text-subtle);">
-      <span>&copy; {{ now.Format "2006" }} DevHorizon Technologies Pvt Ltd. All rights reserved.</span>
-      <div style="display: flex; gap: 1.5rem;">
-        <a href="/privacy/" style="color: var(--dls-text-subtle); transition: color 0.2s;" onmouseover="this.style.color='#FFF'" onmouseout="this.style.color='var(--dls-text-subtle)'">Privacy Policy</a>
-        <a href="/get-quote/">Get a Quote</a>
-        <a href="https://github.com/devhorizontechnologiespvtltd" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/company/devhorizon-technologies-pvt-ltd/" target="_blank" rel="noopener">LinkedIn</a>
+    <!-- Bottom Bar -->
+    <div class="dh-footer-bottom">
+      <span class="dh-footer-copyright">
+        &copy; {{ now.Format "2006" }} DevHorizon Technologies Pvt Ltd. All rights reserved.
+      </span>
+      <div class="dh-footer-legal-links">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
       </div>
     </div>
   </div>

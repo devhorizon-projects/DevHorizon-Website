@@ -1,17 +1,15 @@
 ---
-title: "End-to-End Technology Solutions"
-eyebrow: "OUR SERVICES"
-description: "From custom engineering to AI-driven workflows and cloud infrastructure, we build digital solutions that propel businesses forward."
+title: "Technology Services Designed Around Your Business."
+eyebrow: "CAPABILITIES & SERVICES OVERVIEW"
+description: "From custom software and digital products to AI-powered solutions and cloud infrastructure, we help businesses turn complex requirements into practical technology solutions."
+primaryCta: "Explore Capabilities"
+secondaryCta: "Discuss Your Project"
+offeringsEyebrow: "CORE OFFERINGS"
+offeringsTitle: "Six Ways We Help Businesses Build Better Technology."
+offeringsDescription: "Strategic engineering practices built for resilience, scalability, and measurable operational impact."
+homeEyebrow: "CORE CAPABILITIES & PRACTICE DOMAINS"
+homeTitle: "What We Do"
+homeDescription: "End-to-end product design and engineering capabilities tailored to complex domain requirements."
+ctaTitle: "Let's Find the Right Technology Solution for Your Business."
+ctaDescription: "Tell us what you're trying to build or improve. We'll help you identify the right approach."
 ---
-
-### Custom Software Development
-Tailored digital solutions built from the ground up for your specific business goals, workflows, and operational requirements.
-
-### Web & Mobile Applications
-High-performance, user-centric web and mobile products engineered for iOS, Android, and modern responsive browsers.
-
-### AI & Process Automation
-Intelligent automated workflows, LLM agents, and data integrations to reduce friction and eliminate operational bottlenecks.
-
-### Cloud & DevOps Architecture
-Fault-tolerant cloud architecture, automated CI/CD deployment pipelines, and zero-downtime infrastructure.

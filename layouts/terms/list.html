@@ -1,0 +1,62 @@
+{{ define "main" }}
+<!-- Terms Header (Figma 58-17063) -->
+<section class="dh-legal-hero" id="top">
+  <div class="dh-container">
+    <div style="max-width: 820px; margin: 0 auto;">
+      <h1 style="font-family: var(--dh-font-display); font-size: clamp(2.25rem, 4.5vw, 3rem); font-weight: 700; color: #F1F3F7; line-height: 1.1;">
+        {{ .Title | default "Terms of Service" }}
+      </h1>
+      <p style="margin-top: 1rem; font-size: 1.125rem; color: #9CA3AF; line-height: 1.65;">
+        {{ .Description }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Clauses (driven by numbered .md files in content/terms/) -->
+<section class="dh-legal-body" style="position: relative; overflow: hidden;">
+  <div class="dh-glow" style="width: 850px; height: 260px; top: 0; left: 50%; transform: translateX(-50%); background: rgba(85, 184, 255, 0.08);"></div>
+
+  <div class="dh-container" style="position: relative; z-index: 2;">
+    <div class="dh-terms-wrap">
+      {{- if .RegularPages -}}
+        {{- range $idx, $clause := .RegularPages.ByWeight -}}
+        <article class="dh-terms-card" id="{{ $clause.File.ContentBaseName }}">
+          <div class="dh-terms-card-head">
+            <span class="dh-mono" style="font-size: 0.75rem; font-weight: 600; color: #55B8FF;">
+              {{ $clause.Params.tag | default (printf "%02d // CLAUSE" (add $idx 1)) }}
+            </span>
+            {{- with $clause.Params.badge -}}
+            <span class="dh-mono" style="font-size: 0.6875rem; color: #9CA3AF;">{{ . }}</span>
+            {{- end -}}
+          </div>
+
+          <h2 class="dh-terms-h2">{{ $clause.Title }}</h2>
+
+          <div class="dh-prose">
+            {{ $clause.Content }}
+          </div>
+        </article>
+        {{- end -}}
+      {{- else -}}
+        <div class="dh-terms-card">
+          <div class="dh-prose">{{ .Content }}</div>
+        </div>
+      {{- end -}}
+
+      <!-- Bottom Quick Back-to-Top Navigation -->
+      <div style="padding-top: 1.5rem; border-top: 1px solid #22252A; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.75rem; color: #9CA3AF;">
+        <a href="#top" style="display: inline-flex; align-items: center; gap: 6px; color: #9CA3AF;">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <span>Back to Top</span>
+        </a>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <a href="/privacy/" style="color: #9CA3AF;">Privacy Policy</a>
+          <span style="color: #2C3036;">•</span>
+          <a href="/privacy/#06-information-security" style="color: #9CA3AF;">Security &amp; Compliance</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

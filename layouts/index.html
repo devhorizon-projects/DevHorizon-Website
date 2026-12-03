@@ -1,430 +1,234 @@
 {{ define "main" }}
+{{- $principlesSec := .Site.GetPage "/principles" -}}
+{{- $servicesSec := .Site.GetPage "/services" -}}
+{{- $reviewsSec := .Site.GetPage "/reviews" -}}
+
 <!-- 1. Hero Section -->
-<section class="dls-section" style="position: relative; overflow: hidden; padding-top: 4rem; padding-bottom: 6rem;">
-  <div class="container-dls" style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 3rem; align-items: center;">
-    <div style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 3rem; align-items: center;" class="hero-grid">
-      <!-- Left Column: Copy & CTAs -->
-      <div style="max-width: 650px;">
-        <div style="margin-bottom: 1.5rem;">
-          <span class="dls-badge dls-badge-silver">
-            <span class="dls-dot" style="background-color: #E8EAED;"></span>
-            TECHNOLOGY • PEOPLE • IMPACT
-          </span>
-        </div>
+<section class="dh-home-hero">
+  <div class="dh-glow" style="width: 580px; height: 500px; top: -80px; left: -120px; background: rgba(85, 184, 255, 0.14);"></div>
+  <div class="dh-glow" style="width: 460px; height: 400px; top: 40px; right: 40px; background: rgba(173, 198, 255, 0.10);"></div>
 
-        <h1 class="dls-display-title" style="margin-bottom: 1.5rem;">
-          Build Beyond <br>
-          <span class="dls-text-metallic">Today.</span>
-        </h1>
+  <div class="dh-container dh-home-hero-grid">
+    <div>
+      <span class="dh-eyebrow-pill">
+        <span class="dh-eyebrow-dot"></span>
+        <span>{{ .Params.eyebrow | default "DIGITAL ENGINEERING STUDIO" }}</span>
+      </span>
 
-        <p style="font-size: 1.125rem; color: var(--dls-text-muted); line-height: 1.7; margin-bottom: 2.5rem; max-width: 540px;">
-          We design, build and scale digital solutions that help businesses move forward with confidence. From product engineering to automation, we deliver reliable, high-performance platforms.
-        </p>
+      <h1 class="dh-home-h1">
+        {{ .Params.heroTitleLine1 | default "Build Beyond" }} <span class="dh-home-h1-accent">{{ .Params.heroTitleLine2 | default "Today." }}</span>
+      </h1>
 
-        <!-- Dual CTAs -->
-        <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 3rem;">
-          <a href="/services/" class="dls-btn dls-btn-silver dls-btn-lg">
-            <span>Explore Our Services</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="/get-quote/" class="dls-btn dls-btn-secondary dls-btn-lg">
-            <span>Talk to Our Team</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
+      <p class="dh-home-lead">
+        {{ .Description | default "DevHorizon is a digital product and software engineering studio. We partner with ambitious enterprises and fast-growing companies to design, build, and scale resilient software that solves real business problems." }}
+      </p>
 
-        <!-- Capability Tags -->
-        <div style="display: flex; flex-wrap: wrap; gap: 0.625rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
-          <span style="font-size: 0.75rem; color: var(--dls-platinum); background: #1E2124; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9999px; padding: 0.35rem 0.85rem;">Custom Engineering</span>
-          <span style="font-size: 0.75rem; color: var(--dls-platinum); background: #1E2124; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9999px; padding: 0.35rem 0.85rem;">Web & Mobile Apps</span>
-          <span style="font-size: 0.75rem; color: var(--dls-platinum); background: #1E2124; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9999px; padding: 0.35rem 0.85rem;">AI & Automation</span>
-          <span style="font-size: 0.75rem; color: var(--dls-platinum); background: #1E2124; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9999px; padding: 0.35rem 0.85rem;">Cloud Infrastructure</span>
-        </div>
+      <div class="dh-home-actions">
+        <a href="{{ .Params.primaryCtaUrl | default "/projects/" }}" class="dh-btn-white" style="border-radius: 12px; padding: 14px 24px;">
+          <span>{{ .Params.primaryCta | default "Explore Our Work" }}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <a href="{{ .Params.secondaryCtaUrl | default "/get-quote/" }}" class="dh-btn-outline">
+          <span>{{ .Params.secondaryCta | default "Start a Project" }}</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#55B8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
       </div>
+    </div>
 
-      <!-- Right Column: Official 3D Chrome Metallic Emblem Showcase -->
-      <div style="position: relative; display: flex; align-items: center; justify-content: center;">
-        <div style="position: relative; width: 100%; border-radius: 1.5rem; overflow: hidden; background: radial-gradient(ellipse at center, #1E2228 0%, #111315 100%); border: 1px solid rgba(232, 234, 237, 0.16); box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9), 0 0 50px rgba(0, 102, 255, 0.12); padding: 3.5rem 2.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
-          <!-- Ambient Radial Lighting Glow -->
-          <div style="position: absolute; width: 280px; height: 280px; background: radial-gradient(circle, rgba(0, 132, 255, 0.22) 0%, rgba(232, 234, 237, 0.08) 50%, transparent 70%); filter: blur(35px); pointer-events: none;"></div>
-          
-          <img src="/assets/devhorizon-logo-metallic.png" alt="DevHorizon 3D Chrome Emblem" style="position: relative; width: 100%; max-width: 260px; height: auto; object-fit: contain; filter: drop-shadow(0 20px 45px rgba(0,0,0,0.9)) drop-shadow(0 0 35px rgba(0,132,255,0.4)); transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-          <div style="position: relative; margin-top: 1.75rem; text-align: center;">
-            <div style="font-size: 2rem; font-weight: 800; letter-spacing: 0.16em; background: linear-gradient(135deg, #FFFFFF 0%, #D0D7DE 45%, #8B949E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; font-family: var(--dls-font-sans); line-height: 1.1;">DEVHORIZON</div>
-            <div style="margin-top: 0.45rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.28em; color: var(--dls-silver-dark); text-transform: uppercase;">BUILD BEYOND TODAY</div>
-          </div>
-        </div>
-      </div>
+    <div class="dh-home-emblem-stage">
+      <img src="{{ .Site.Params.logo | default "/assets/devhorizon-emblem-transparent.png" }}" alt="DevHorizon Studio Emblem" class="dh-home-emblem-img">
     </div>
   </div>
 </section>
 
-<!-- Responsive grid fix for Hero -->
-<style>
-@media (min-width: 1024px) {
-  .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr !important;
-  }
-}
-</style>
+<!-- 2. Principles / Core Philosophy -->
+{{- if and $principlesSec $principlesSec.RegularPages -}}
+<section class="dh-principles-sec">
+  <div class="dh-container">
+    <div class="dh-sec-header">
+      <div class="dh-eyebrow-mono">{{ $principlesSec.Params.eyebrow | default "OUR PRINCIPLES" }}</div>
+      <h2 class="dh-sec-h2">{{ $principlesSec.Title | default "Technology Built Around Real Business Needs" }}</h2>
+      <p class="dh-sec-sub">{{ $principlesSec.Description }}</p>
+    </div>
 
+    <div class="dh-grid-3">
+      {{- range $principlesSec.RegularPages.ByWeight -}}
+      <article class="dh-principle-card">
+        <div class="dh-icon-square">
+          {{ partial "dh/icon.html" (dict "name" (.Params.icon | default "compass") "size" "18") }}
+        </div>
+        <div class="dh-card-mono-label">{{ .Params.eyebrow }}</div>
+        <h3 class="dh-card-h3">{{ .Title }}</h3>
+        <div class="dh-card-p">{{ .Content }}</div>
+      </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}
 
-<!-- 3. Architectural Pure White Services Section (#FFFFFF) -->
-<section class="dls-section dls-section-white">
-  <div class="container-dls">
-    <div style="margin-bottom: 3.5rem;">
-      <span class="dls-badge dls-badge-dark" style="background: #F3F4F6; color: #4B5563; border-color: rgba(0,0,0,0.08); margin-bottom: 1rem;">
-        OUR SERVICES
-      </span>
-      <h2 style="font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; color: #0E1012; letter-spacing: -0.025em; margin-bottom: 0.75rem;">
-        End-to-End Technology Solutions
-      </h2>
-      <p style="font-size: 1.0625rem; color: #5F6672; max-width: 600px;">
-        From early-stage concept validation to enterprise platform scaling, we deliver tailored digital solutions designed to grow with your business.
+<!-- 3. What We Do (Bento Grid driven by content/services/*) -->
+{{- if and $servicesSec $servicesSec.Sections -}}
+{{- $homeServices := sort (where $servicesSec.Sections "Params.homeweight" "!=" nil) "Params.homeweight" -}}
+{{- if not $homeServices }}{{ $homeServices = $servicesSec.Sections.ByWeight }}{{ end -}}
+{{- $services := $homeServices -}}
+<section class="dh-bento-sec">
+  <div class="dh-container">
+    <div class="dh-sec-header-split">
+      <div>
+        <div class="dh-eyebrow-mono">{{ $servicesSec.Params.homeEyebrow | default "CORE CAPABILITIES & PRACTICE DOMAINS" }}</div>
+        <h2 class="dh-sec-h2">{{ $servicesSec.Params.homeTitle | default "What We Do" }}</h2>
+      </div>
+      <p class="dh-sec-sub" style="max-width: 448px; margin-top: 0;">
+        {{ $servicesSec.Params.homeDescription | default "End-to-end product design and engineering capabilities tailored to complex domain requirements." }}
       </p>
     </div>
 
-    <div class="dls-grid-3">
-      <!-- Card 1 -->
-      <div class="dls-card-white">
+    <!-- Top 2 Featured Bento Cards -->
+    <div class="dh-bento-top">
+      {{- range $idx, $svc := first 2 $services -}}
+      <article class="dh-bento-card dh-bento-card--lg">
         <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-            <div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: #F4F5F7; display: flex; align-items: center; justify-content: center; color: #111315;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <span style="font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(0,0,0,0.05); padding: 0.2rem 0.6rem; border-radius: 9999px; color: #5F6672;">Popular</span>
+          <div class="dh-bento-top-row">
+            <span class="dh-mono" style="font-size: 0.75rem; color: #9CA3AF;">PILLAR {{ printf "%02d" (add $idx 1) }}</span>
+            <span style="color: #55B8FF;">
+              {{ partial "dh/icon.html" (dict "name" ($svc.Params.icon | default "layers") "size" "18") }}
+            </span>
           </div>
-          <h3 style="font-size: 1.1875rem; font-weight: 800; color: #0E1012; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Custom Software Development</h3>
-          <p style="font-size: 0.875rem; color: #5F6672; line-height: 1.6; margin-bottom: 1.5rem;">Tailored digital solutions built from the ground up for your specific business goals, workflows, and operational requirements.</p>
+          <h3 class="dh-card-h3" style="font-size: {{ if eq $idx 0 }}1.75rem{{ else }}1.5rem{{ end }}; margin-bottom: 0.75rem;">
+            {{ $svc.Params.homeTitle | default $svc.Title }}
+          </h3>
+          <p class="dh-card-p" style="font-size: 0.9375rem; max-width: 520px;">
+            {{ $svc.Params.homeDescription | default $svc.Description }}
+          </p>
         </div>
-        <a href="/services/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; color: #0E1012; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06);">
-          <span>Learn More</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
 
-      <!-- Card 2 -->
-      <div class="dls-card-white">
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-            <div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: #F4F5F7; display: flex; align-items: center; justify-content: center; color: #111315;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-            </div>
-            <span style="font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(0,0,0,0.05); padding: 0.2rem 0.6rem; border-radius: 9999px; color: #5F6672;">Enterprise</span>
-          </div>
-          <h3 style="font-size: 1.1875rem; font-weight: 800; color: #0E1012; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Web & Mobile Applications</h3>
-          <p style="font-size: 0.875rem; color: #5F6672; line-height: 1.6; margin-bottom: 1.5rem;">High-performance, user-centric web and mobile products engineered for iOS, Android, and responsive browsers.</p>
-        </div>
-        <a href="/services/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; color: #0E1012; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06);">
-          <span>Learn More</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <a href="{{ $svc.RelPermalink }}" class="dh-bento-link">
+          <span>Explore Service</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-      </div>
 
-      <!-- Card 3 -->
-      <div class="dls-card-white">
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-            <div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: #F4F5F7; display: flex; align-items: center; justify-content: center; color: #111315;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-            </div>
-            <span style="font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(0,0,0,0.05); padding: 0.2rem 0.6rem; border-radius: 9999px; color: #5F6672;">New</span>
-          </div>
-          <h3 style="font-size: 1.1875rem; font-weight: 800; color: #0E1012; margin-bottom: 0.5rem; letter-spacing: -0.02em;">AI & Process Automation</h3>
-          <p style="font-size: 0.875rem; color: #5F6672; line-height: 1.6; margin-bottom: 1.5rem;">Intelligent automated workflows, LLM agents, and data integrations to reduce friction and eliminate operational bottlenecks.</p>
-        </div>
-        <a href="/services/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; color: #0E1012; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06);">
-          <span>Learn More</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
+        {{- if eq $idx 0 -}}
+        <!-- Subtle Distributed Network SVG -->
+        <svg class="dh-bento-illustration" width="210" height="60" viewBox="0 0 230 60" fill="none" aria-hidden="true">
+          <path d="M12 46 L68 18 L124 38 L178 12 L218 28" stroke="#55B8FF" stroke-opacity="0.35" stroke-width="1.5"/>
+          <path d="M68 18 L112 50 L178 12" stroke="#55B8FF" stroke-opacity="0.22" stroke-width="1.2"/>
+          <circle cx="12" cy="46" r="3" fill="#55B8FF" fill-opacity="0.6"/>
+          <circle cx="68" cy="18" r="4" fill="#55B8FF" fill-opacity="0.7"/>
+          <circle cx="124" cy="38" r="3" fill="#55B8FF" fill-opacity="0.5"/>
+          <circle cx="112" cy="50" r="3" fill="#55B8FF" fill-opacity="0.5"/>
+          <circle cx="178" cy="12" r="4" fill="#55B8FF" fill-opacity="0.75"/>
+          <circle cx="218" cy="28" r="3" fill="#55B8FF" fill-opacity="0.6"/>
+        </svg>
+        {{- else -}}
+        <!-- Subtle AI Orbit SVG -->
+        <svg class="dh-bento-illustration" width="110" height="110" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+          <circle cx="55" cy="55" r="52" stroke="#55B8FF" stroke-opacity="0.2" stroke-width="1"/>
+          <circle cx="55" cy="55" r="37" stroke="#55B8FF" stroke-opacity="0.28" stroke-width="1"/>
+          <circle cx="55" cy="55" r="21" stroke="#55B8FF" stroke-opacity="0.38" stroke-width="1"/>
+          <circle cx="55" cy="55" r="4.5" fill="#55B8FF" fill-opacity="0.8"/>
+          <circle cx="92" cy="55" r="3" fill="#55B8FF" fill-opacity="0.75"/>
+        </svg>
+        {{- end -}}
+      </article>
+      {{- end -}}
+    </div>
 
-      <!-- Card 4 -->
-      <div class="dls-card-white">
+    <!-- Remaining Bento Cards -->
+    <div class="dh-bento-bottom">
+      {{- range $idx, $svc := after 2 $services -}}
+      {{- if lt $idx 3 -}}
+      <article class="dh-bento-card">
         <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-            <div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: #F4F5F7; display: flex; align-items: center; justify-content: center; color: #111315;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-            </div>
+          <div class="dh-bento-top-row">
+            <span class="dh-mono" style="font-size: 0.75rem; color: #9CA3AF;">PILLAR {{ printf "%02d" (add $idx 3) }}</span>
+            <span style="color: #55B8FF;">
+              {{ partial "dh/icon.html" (dict "name" ($svc.Params.icon | default "layers") "size" "16") }}
+            </span>
           </div>
-          <h3 style="font-size: 1.1875rem; font-weight: 800; color: #0E1012; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Cloud & DevOps Architecture</h3>
-          <p style="font-size: 0.875rem; color: #5F6672; line-height: 1.6; margin-bottom: 1.5rem;">Fault-tolerant cloud architecture, automated CI/CD deployment pipelines, and zero-downtime infrastructure.</p>
+          <h3 class="dh-card-h3" style="margin-bottom: 0.65rem;">{{ $svc.Params.homeTitle | default $svc.Title }}</h3>
+          <p class="dh-card-p">{{ $svc.Params.homeDescription | default $svc.Description }}</p>
         </div>
-        <a href="/services/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; color: #0E1012; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06);">
-          <span>Learn More</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
 
-      <!-- Card 5 -->
-      <div class="dls-card-white">
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-            <div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: #F4F5F7; display: flex; align-items: center; justify-content: center; color: #111315;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-            </div>
-          </div>
-          <h3 style="font-size: 1.1875rem; font-weight: 800; color: #0E1012; margin-bottom: 0.5rem; letter-spacing: -0.02em;">UI/UX & Product Design</h3>
-          <p style="font-size: 0.875rem; color: #5F6672; line-height: 1.6; margin-bottom: 1.5rem;">Human-centered interfaces, cohesive design systems, and rapid interactive prototypes that users love navigating.</p>
-        </div>
-        <a href="/services/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; color: #0E1012; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06);">
-          <span>Learn More</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <a href="{{ $svc.RelPermalink }}" class="dh-bento-link">
+          <span>Explore Service</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="dls-card-white">
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-            <div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: #F4F5F7; display: flex; align-items: center; justify-content: center; color: #111315;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
-            </div>
-          </div>
-          <h3 style="font-size: 1.1875rem; font-weight: 800; color: #0E1012; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Maintenance & Continuous SLA</h3>
-          <p style="font-size: 0.875rem; color: #5F6672; line-height: 1.6; margin-bottom: 1.5rem;">Proactive 24/7 security monitoring, automated backups, dependency maintenance, and performance optimizations.</p>
-        </div>
-        <a href="/services/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; color: #0E1012; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06);">
-          <span>Learn More</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
+      </article>
+      {{- end -}}
+      {{- end -}}
     </div>
   </div>
 </section>
+{{- end -}}
 
-<!-- 4. Featured Projects Section (Dark Obsidian #111315) -->
-<section class="dls-section" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
-  <div class="container-dls">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); gap: 1.5rem;">
-      <div>
-        <span class="dls-badge dls-badge-silver" style="margin-bottom: 1rem;">FEATURED WORK</span>
-        <h2 class="dls-section-title">Projects That Create Impact</h2>
-        <p style="font-size: 1rem; color: var(--dls-text-muted); margin-top: 0.5rem;">
-          Explore some of the production platforms we have built across different industries.
-        </p>
+<!-- 4. Client Perspectives (Testimonials driven by content/reviews/*.md) -->
+{{- if and $reviewsSec $reviewsSec.RegularPages -}}
+<section class="dh-reviews-sec">
+  <div class="dh-glow" style="width: 420px; height: 420px; top: -60px; left: 10%; background: rgba(85, 184, 255, 0.08);"></div>
+  <div class="dh-glow" style="width: 380px; height: 380px; bottom: -80px; right: 10%; background: rgba(0, 242, 254, 0.06);"></div>
+
+  <div class="dh-container">
+    <div class="dh-sec-header-split" style="position: relative; z-index: 2;">
+      <div style="max-width: 685px;">
+        <div class="dh-eyebrow-mono">{{ $reviewsSec.Params.eyebrow | default "CLIENT PERSPECTIVES" }}</div>
+        <h2 class="dh-sec-h2">{{ $reviewsSec.Title | default "Trusted by Engineering & Product Leaders" }}</h2>
+        <p class="dh-sec-sub">{{ $reviewsSec.Description }}</p>
       </div>
-      <a href="/projects/" class="dls-btn dls-btn-secondary dls-btn-md">
-        <span>View All Projects</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      <a href="/reviews/" class="dh-btn-dark" style="border-radius: 9999px; font-size: 0.75rem; padding: 10px 18px;">
+        <span>All Client Stories</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
 
-    <!-- 3 Projects Grid with Parallax Effect -->
-    <div class="dls-grid-3">
-      <!-- Project 1: Skanda Cloud Kitchen -->
-      <div class="dls-card-project">
-        <div class="project-media-wrapper">
-          <img src="/assets/skanda-billing/skanda-billing-1.jpg" alt="Skanda Cloud Kitchen" style="object-position: top center;">
-          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(17,19,21,0.85) 100%);"></div>
-          <span style="position: absolute; top: 0.85rem; left: 0.85rem; font-size: 0.625rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; padding: 0.25rem 0.65rem; border-radius: 9999px; background: rgba(17,19,21,0.85); backdrop-filter: blur(8px); color: #E8EAED; border: 1px solid rgba(255,255,255,0.15);">
-            PWA • POS SYSTEM
-          </span>
-        </div>
-        <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.1875rem; font-weight: 800; color: #FFFFFF; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Skanda Cloud Kitchen</h3>
-            <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-              Multi-terminal cloud billing suite, kitchen display system (KDS), and inventory analytics built for high-throughput culinary venues.
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.5rem;">
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">React POS</span>
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">WebSockets</span>
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">Cloud Billing</span>
-            </div>
+    <div class="dh-reviews-track">
+      {{- range first 3 $reviewsSec.RegularPages.ByWeight -}}
+      <article class="dh-review-card">
+        <div>
+          <div class="dh-review-quote-icon" aria-hidden="true">
+            <svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor"><path d="M5.5 0H1.5C.67 0 0 .67 0 1.5v4C0 6.33.67 7 1.5 7H4v1.5C4 9.33 3.33 10 2.5 10H2v1h.5C4.43 11 6 9.43 6 7.5v-6C6 .67 5.33 0 4.5 0h1zm7 0H8.5C7.67 0 7 .67 7 1.5v4C7 6.33 7.67 7 8.5 7H11v1.5c0 .83-.67 1.5-1.5 1.5H9v1h.5c1.93 0 3.5-1.57 3.5-3.5v-6C13 .67 12.33 0 11.5 0h1z"/></svg>
           </div>
-          <a href="/projects/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: var(--dls-silver); padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08);">
-            <span>View Case Study</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
+          <div class="dh-review-text">{{ .Content }}</div>
         </div>
-      </div>
-
-      <!-- Project 2: Haven Salad -->
-      <div class="dls-card-project">
-        <div class="project-media-wrapper">
-          <img src="/assets/project-haven-salad.jpg" alt="Haven Salad" style="object-position: center;">
-          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(17,19,21,0.85) 100%);"></div>
-          <span style="position: absolute; top: 0.85rem; left: 0.85rem; font-size: 0.625rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; padding: 0.25rem 0.65rem; border-radius: 9999px; background: rgba(17,19,21,0.85); backdrop-filter: blur(8px); color: #E8EAED; border: 1px solid rgba(255,255,255,0.15);">
-            E-COMMERCE • SUBSCRIPTION
-          </span>
+        <div class="dh-review-author">
+          <div class="dh-review-name">{{ .Title }}</div>
+          <div class="dh-review-role">{{ .Params.role }}</div>
         </div>
-        <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.1875rem; font-weight: 800; color: #FFFFFF; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Haven Salad & Bowls</h3>
-            <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-              Direct-to-consumer organic meal subscription platform with automated dispatch management, customized diets, and payment gateway.
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.5rem;">
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">Subscriptions</span>
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">Payments</span>
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">Logistics</span>
-            </div>
-          </div>
-          <a href="/projects/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: var(--dls-silver); padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08);">
-            <span>View Case Study</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Project 3: Jaggery Tea Point -->
-      <div class="dls-card-project">
-        <div class="project-media-wrapper">
-          <img src="/assets/project-jaggery-tea-point.jpg" alt="Jaggery Tea Point" style="object-position: center;">
-          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(17,19,21,0.85) 100%);"></div>
-          <span style="position: absolute; top: 0.85rem; left: 0.85rem; font-size: 0.625rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; padding: 0.25rem 0.65rem; border-radius: 9999px; background: rgba(17,19,21,0.85); backdrop-filter: blur(8px); color: #E8EAED; border: 1px solid rgba(255,255,255,0.15);">
-            RETAIL • FRANCHISE EXPANSION
-          </span>
-        </div>
-        <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.1875rem; font-weight: 800; color: #FFFFFF; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Jaggery Tea Point</h3>
-            <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-              Multi-outlet franchise opportunity portal with interactive store locator, franchisee onboarding, and supplier management.
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.5rem;">
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">Store Locator</span>
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">Franchise Portal</span>
-              <span style="font-size: 0.6875rem; font-family: var(--font-mono); padding: 0.15rem 0.5rem; border-radius: 0.25rem; background: rgba(255,255,255,0.05); color: var(--dls-text-muted); border: 1px solid rgba(255,255,255,0.05);">Vue.js</span>
-            </div>
-          </div>
-          <a href="/projects/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: var(--dls-silver); padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08);">
-            <span>View Case Study</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
+      </article>
+      {{- end -}}
     </div>
   </div>
 </section>
+{{- end -}}
 
-<!-- Parallax Scroll Script for Projects -->
-<script>
-(function() {
-  function applyProjectParallax() {
-    var cards = document.querySelectorAll('.dls-card-project .project-media-wrapper img');
-    if (!cards.length) return;
-    var windowH = window.innerHeight;
-    cards.forEach(function(img) {
-      var rect = img.parentElement.getBoundingClientRect();
-      if (rect.top < windowH && rect.bottom > 0) {
-        var progress = (windowH - rect.top) / (windowH + rect.height);
-        var translateY = (progress - 0.5) * -32; // Smooth parallax translation
-        img.style.transform = 'translateY(' + translateY.toFixed(1) + 'px)';
-      }
-    });
-  }
-  window.addEventListener('scroll', applyProjectParallax, { passive: true });
-  window.addEventListener('resize', applyProjectParallax, { passive: true });
-  document.addEventListener('DOMContentLoaded', applyProjectParallax);
-  setTimeout(applyProjectParallax, 100);
-})();
-</script>
+<!-- 5. Final Collaboration CTA -->
+<section class="dh-cta-sec">
+  <div class="dh-container">
+    <div class="dh-cta-card">
+      <div class="dh-glow" style="width: 384px; height: 384px; right: -40px; top: -80px; background: rgba(85, 184, 255, 0.14);"></div>
 
-<!-- 5. About Us & Process Section -->
-<section class="dls-section" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
-  <div class="container-dls">
-    <!-- Part A: About Us -->
-    <div style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 3.5rem; align-items: center; margin-bottom: 6rem;" class="about-grid">
-      <div style="max-width: 580px;">
-        <span class="dls-badge dls-badge-silver" style="margin-bottom: 1rem;">ABOUT US</span>
-        <h2 class="dls-section-title" style="margin-bottom: 1.25rem;">Engineering What's Next</h2>
-        <p style="font-size: 1.0625rem; color: var(--dls-text-muted); line-height: 1.7; margin-bottom: 2rem;">
-          We are a technology company focused on building reliable, scalable and innovative digital solutions for businesses worldwide. From rapid prototype validation to mission-critical distributed systems, we partner with visionary teams to deliver lasting impact.
+      <div class="dh-cta-content">
+        <div class="dh-eyebrow-mono dh-eyebrow-mono--soft">
+          <span class="dh-eyebrow-dot" style="background: #9DD1FF;"></span>
+          <span>{{ .Params.ctaEyebrow | default "COMMENCE COLLABORATION" }}</span>
+        </div>
+        <h2 class="dh-cta-h2">{{ .Params.ctaTitle | default "Let's Build Something Meaningful." }}</h2>
+        <p class="dh-cta-p">
+          {{ .Params.ctaDescription | default "Have a product or idea you'd like to explore? We'd love to hear what you're working on." }}
         </p>
-        <a href="/about/" class="dls-btn dls-btn-secondary dls-btn-md">
-          <span>Learn More About Us</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-family: var(--dh-font-mono); font-size: 0.75rem;">
+          <span style="color: #BFC7D2;">Direct Inquiries:</span>
+          <a href="mailto:{{ .Site.Params.inquiriesEmail | default "support@devhorizontech.com" }}" style="color: #9DD1FF;">
+            {{ .Site.Params.inquiriesEmail | default "support@devhorizontech.com" }}
+          </a>
+        </div>
+      </div>
+
+      <div class="dh-cta-actions">
+        <a href="/get-quote/" class="dh-btn-white" style="border-radius: 6px; padding: 18px 30px; font-size: 1rem;">
+          <span>{{ .Params.ctaButton | default "Start a Conversation" }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-      </div>
-
-      <div style="border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.8);">
-        <img src="/assets/team-brainstorming.jpg" alt="DevHorizon Technology Office" style="width: 100%; height: auto; object-fit: cover; aspect-ratio: 16/10;">
-      </div>
-    </div>
-
-    <!-- Responsive grid fix for About -->
-    <style>
-    @media (min-width: 1024px) {
-      .about-grid {
-        grid-template-columns: 1fr 1fr !important;
-      }
-    }
-    </style>
-
-    <!-- Part B: 4-Step Process Timeline -->
-    <div style="padding-top: 4rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
-      <div style="max-width: 600px; margin-bottom: 3rem;">
-        <span class="dls-badge dls-badge-silver" style="margin-bottom: 0.75rem;">OUR PROCESS</span>
-        <h2 style="font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; margin-bottom: 0.5rem;">
-          From Idea to Impact
-        </h2>
-        <p style="font-size: 0.9375rem; color: var(--dls-text-muted); line-height: 1.6;">
-          Our proven engineering lifecycle guarantees predictable velocity, rigorous quality assurance, and seamless production rollouts.
-        </p>
-      </div>
-
-      <div class="dls-grid-4">
-        <!-- Step 1 -->
-        <div class="dls-step-card">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-              <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.1em; color: var(--dls-platinum); padding: 0.25rem 0.6rem; border-radius: 0.25rem; background: #2A2E33; border: 1px solid rgba(255,255,255,0.05);">01</span>
-              <span class="dls-badge dls-badge-success dls-badge-sm">Week 1</span>
-            </div>
-            <h4 style="font-size: 1.0625rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.5rem;">Discover</h4>
-            <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.5;">Understand your goals, market requirements, and technical landscape.</p>
-          </div>
-          <div style="padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; color: var(--dls-text-muted); letter-spacing: 0.1em;">
-            Phase 01
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="dls-step-card">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-              <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.1em; color: var(--dls-platinum); padding: 0.25rem 0.6rem; border-radius: 0.25rem; background: #2A2E33; border: 1px solid rgba(255,255,255,0.05);">02</span>
-              <span class="dls-badge dls-badge-silver dls-badge-sm">Week 2-3</span>
-            </div>
-            <h4 style="font-size: 1.0625rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.5rem;">Design</h4>
-            <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.5;">Create scalable, user-centric wireframes and architectural roadmaps.</p>
-          </div>
-          <div style="padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; color: var(--dls-text-muted); letter-spacing: 0.1em;">
-            Phase 02
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="dls-step-card">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-              <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.1em; color: var(--dls-platinum); padding: 0.25rem 0.6rem; border-radius: 0.25rem; background: #2A2E33; border: 1px solid rgba(255,255,255,0.05);">03</span>
-              <span class="dls-badge dls-badge-dark dls-badge-sm">Week 4-7</span>
-            </div>
-            <h4 style="font-size: 1.0625rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.5rem;">Develop</h4>
-            <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.5;">Build with precision engineering, clean code, and security best practices.</p>
-          </div>
-          <div style="padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; color: var(--dls-text-muted); letter-spacing: 0.1em;">
-            Phase 03
-          </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="dls-step-card">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-              <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.1em; color: var(--dls-platinum); padding: 0.25rem 0.6rem; border-radius: 0.25rem; background: #2A2E33; border: 1px solid rgba(255,255,255,0.05);">04</span>
-              <span class="dls-badge dls-badge-dark dls-badge-sm">Week 8+</span>
-            </div>
-            <h4 style="font-size: 1.0625rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.5rem;">Deliver</h4>
-            <p style="font-size: 0.8125rem; color: var(--dls-text-muted); line-height: 1.5;">Launch with zero downtime, robust observability, and continuous growth support.</p>
-          </div>
-          <div style="padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; color: var(--dls-text-muted); letter-spacing: 0.1em;">
-            Phase 04
-          </div>
-        </div>
       </div>
     </div>
   </div>

@@ -1,0 +1,15 @@
+---
+title: "DevHorizon Technologies | Build Beyond Today"
+eyebrow: "DIGITAL ENGINEERING STUDIO"
+heroTitleLine1: "Build Beyond"
+heroTitleLine2: "Today."
+description: "DevHorizon is a digital product and software engineering studio. We partner with ambitious enterprises and fast-growing companies to design, build, and scale resilient software that solves real business problems."
+primaryCta: "Explore Our Work"
+primaryCtaUrl: "/projects/"
+secondaryCta: "Start a Project"
+secondaryCtaUrl: "/get-quote/"
+ctaEyebrow: "COMMENCE COLLABORATION"
+ctaTitle: "Let's Build Something Meaningful."
+ctaDescription: "Have a product or idea you'd like to explore? We'd love to hear what you're working on."
+ctaButton: "Start a Conversation"
+---

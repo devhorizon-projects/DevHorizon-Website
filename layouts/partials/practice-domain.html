@@ -1,0 +1,253 @@
+{{- $highlights := .GetPage "highlights" -}}
+{{- $pillars := .GetPage "pillars" -}}
+{{- $deliverables := .GetPage "deliverables" -}}
+{{- $roadmap := .GetPage "roadmap" -}}
+{{- $quoteUrl := printf "/get-quote/?service=%s" (.Params.serviceKey | default "web") -}}
+
+<!-- Hero Section -->
+<section class="dh-pd-hero">
+  <div class="dh-glow" style="width: 720px; height: 340px; top: -80px; left: 12%; background: rgba(157, 209, 255, 0.12);"></div>
+  <div class="dh-container" style="position: relative; z-index: 2;">
+    <h1 class="dh-pd-h1">{{ .Title }}</h1>
+
+    <p class="dh-home-lead" style="color: #BFC7D2; font-size: 1.25rem; max-width: 672px;">
+      {{ .Description }}
+    </p>
+
+    <div class="dh-home-actions" style="margin-top: 1.75rem;">
+      <a href="{{ $quoteUrl }}" class="dh-btn-white">
+        <span>{{ .Params.primaryCta | default "Start Project" }}</span>
+      </a>
+      <a href="{{ .Params.secondaryCtaHref | default "#pillars" }}" class="dh-btn-dark">
+        <span>{{ .Params.secondaryCta | default "Explore Architecture" }}</span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9DD1FF" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+
+    <!-- Verification Pills (from highlights/*.md) -->
+    {{- if and $highlights $highlights.RegularPages -}}
+    <div class="dh-pd-pills">
+      {{- range $highlights.RegularPages.ByWeight -}}
+      <div class="dh-pd-pill">
+        <div class="dh-pd-pill-icon">
+          {{ partial "dh/icon.html" (dict "name" (.Params.icon | default "check") "size" "15") }}
+        </div>
+        <div>
+          <div style="font-family: var(--dh-font-display); font-weight: 600; font-size: 0.9375rem; color: #E2E2E6;">
+            {{ .Title }}
+          </div>
+          {{- with .Content -}}
+          <div style="font-size: 0.8125rem; color: #BFC7D2; margin-top: 0.2rem; line-height: 1.5;">
+            {{ . }}
+          </div>
+          {{- end -}}
+        </div>
+      </div>
+      {{- end -}}
+    </div>
+    {{- end -}}
+  </div>
+</section>
+
+<!-- Section 1: Core Pillars (from pillars/*.md) -->
+{{- if and $pillars $pillars.RegularPages -}}
+<section id="pillars" class="dh-pd-pillars-sec">
+  <div class="dh-container">
+    <div class="dh-sec-header-split" style="margin-bottom: 3rem;">
+      <div style="max-width: 680px;">
+        <div class="dh-eyebrow-mono dh-eyebrow-mono--soft">{{ $pillars.Params.eyebrow | default "[ ENGINEERING FOUNDATIONS ]" }}</div>
+        <h2 class="dh-sec-h2" style="font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 600; color: #E2E2E6;">
+          {{ $pillars.Title }}
+        </h2>
+        {{- with $pillars.Description -}}
+        <p class="dh-sec-sub" style="color: #BFC7D2; font-size: 1rem;">{{ . }}</p>
+        {{- end -}}
+      </div>
+      {{- with $pillars.Params.sideDescription -}}
+      <p class="dh-sec-sub" style="color: #BFC7D2; max-width: 448px; margin-top: 0;">{{ . }}</p>
+      {{- end -}}
+    </div>
+
+    <div class="dh-grid-3">
+      {{- range $idx, $p := $pillars.RegularPages.ByWeight -}}
+      <article class="dh-pd-pillar-card">
+        <div>
+          {{- if $p.Params.iconTop -}}
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+            <div class="dh-icon-square" style="width: 44px; height: 44px; background: #282A2D; color: #9DD1FF;">
+              {{ partial "dh/icon.html" (dict "name" ($p.Params.icon | default "layers") "size" "18") }}
+            </div>
+          </div>
+          {{- end -}}
+
+          {{- if or $p.Params.number $p.Params.eyebrow -}}
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+            <div style="display: flex; align-items: center; gap: 8px; font-family: var(--dh-font-mono); font-size: 0.75rem; font-weight: 600;">
+              {{- with $p.Params.number -}}<span style="color: #9DD1FF;">{{ . }}</span>{{- end -}}
+              {{- if and $p.Params.number $p.Params.eyebrow -}}<span style="color: #55B8FF;">•</span>{{- end -}}
+              {{- with $p.Params.eyebrow -}}<span style="color: #BFC7D2;">{{ . }}</span>{{- end -}}
+            </div>
+            {{- if not $p.Params.iconTop -}}
+            <span style="color: #9DD1FF;">
+              {{ partial "dh/icon.html" (dict "name" ($p.Params.icon | default "layers") "size" "16") }}
+            </span>
+            {{- end -}}
+          </div>
+          {{- end -}}
+
+          <h3 class="dh-card-h3" style="font-size: 1.25rem; font-weight: 600; color: #E2E2E6; margin-bottom: 0.6rem;">
+            {{ $p.Title }}
+          </h3>
+          <div class="dh-card-p" style="color: #BFC7D2; font-size: 0.875rem;">{{ $p.Content }}</div>
+        </div>
+
+        {{- if or $p.Params.tags $p.Params.footer -}}
+        <div class="dh-pd-pillar-meta">
+          {{- with $p.Params.tags -}}
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              {{- range . -}}
+              <span style="background: #1E2023; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 3px 10px; color: #E2E2E6; font-size: 0.75rem;">{{ . }}</span>
+              {{- end -}}
+            </div>
+          {{- else -}}
+            <span>{{ $p.Params.footer }}</span>
+            {{- with $p.Params.footerRight -}}<span style="color: #BFC7D2;">{{ . }}</span>{{- end -}}
+          {{- end -}}
+        </div>
+        {{- end -}}
+      </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}
+
+<!-- Section 2: Scope & Deliverables (from deliverables/*.md) -->
+{{- if and $deliverables $deliverables.RegularPages -}}
+<section id="deliverables" class="dh-pd-deliv-sec">
+  <div class="dh-container">
+    <div class="dh-sec-header-split" style="margin-bottom: 3rem;">
+      <div style="max-width: 672px;">
+        <div class="dh-eyebrow-mono dh-eyebrow-mono--soft">{{ $deliverables.Params.eyebrow | default "[ SCOPE & ARTIFACTS ]" }}</div>
+        <h2 class="dh-sec-h2" style="font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 600; color: #E2E2E6;">
+          {{ $deliverables.Title | default "What we deliver." }}
+        </h2>
+        {{- with $deliverables.Description -}}
+        <p class="dh-sec-sub" style="color: #BFC7D2;">{{ . }}</p>
+        {{- end -}}
+      </div>
+      {{- with $deliverables.Params.sideDescription -}}
+      <p class="dh-sec-sub" style="color: #BFC7D2; max-width: 448px; margin-top: 0;">{{ . }}</p>
+      {{- end -}}
+    </div>
+
+    <div class="dh-grid-3">
+      {{- range $idx, $d := $deliverables.RegularPages.ByWeight -}}
+      <article class="dh-pd-deliv-card">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
+            <span class="dh-mono" style="font-size: 0.75rem; font-weight: 600; color: #9DD1FF;">
+              {{ $d.Params.eyebrow | default (printf "%02d" (add $idx 1)) }}
+            </span>
+            {{- if $d.Params.tag -}}
+              <span class="dh-mono" style="font-size: 0.6875rem; color: #89929B;">{{ $d.Params.tag }}</span>
+            {{- else -}}
+              <span style="color: #9DD1FF;">
+                {{ partial "dh/icon.html" (dict "name" ($d.Params.icon | default "code") "size" "15") }}
+              </span>
+            {{- end -}}
+          </div>
+
+          <h3 class="dh-card-h3" style="font-size: 1.0625rem; font-weight: 600; color: #E2E2E6; margin-bottom: 0.5rem;">
+            {{ $d.Title }}
+          </h3>
+
+          <div class="dh-card-p" style="color: #BFC7D2; font-size: 0.8125rem;">{{ $d.Content }}</div>
+        </div>
+
+        {{- with $d.Params.footer -}}
+        <div style="padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); font-family: var(--dh-font-mono); font-size: 0.75rem; color: #BFC7D2;">
+          {{ . }}
+        </div>
+        {{- end -}}
+      </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}
+
+<!-- Section 3 (Optional): Execution Roadmap / SLA Cadence (from roadmap/*.md) -->
+{{- if and $roadmap $roadmap.RegularPages -}}
+<section id="roadmap" class="dh-pd-roadmap-sec">
+  <div class="dh-container">
+    <div class="dh-sec-header" style="margin-bottom: 3rem;">
+      <div class="dh-eyebrow-mono">{{ $roadmap.Params.eyebrow | default "EXECUTION ROADMAP" }}</div>
+      <h2 class="dh-sec-h2" style="color: #FFFFFF;">{{ $roadmap.Title }}</h2>
+      <p class="dh-sec-sub" style="color: #BFC7D2;">{{ $roadmap.Description }}</p>
+    </div>
+
+    <div class="dh-grid-4">
+      {{- range $idx, $step := $roadmap.RegularPages.ByWeight -}}
+      <article class="dh-pd-deliv-card" style="background: #1A1C1F; padding: 1.75rem; justify-content: flex-start;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem;">
+          <span class="dh-mono" style="font-size: 1.5rem; font-weight: 700; color: #55B8FF;">
+            {{ $step.Params.number | default (printf "%02d" (add $idx 1)) }}
+          </span>
+          {{- with $step.Params.badge -}}
+          <span class="dh-mono" style="background: #1E2023; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 2px 8px; font-size: 0.6875rem; font-weight: 600; color: #FFFFFF;">
+            {{ . }}
+          </span>
+          {{- end -}}
+        </div>
+        <h3 class="dh-card-h3" style="font-size: 1.125rem; font-weight: 600; color: #FFFFFF; margin-bottom: 0.5rem;">{{ $step.Title }}</h3>
+        <div class="dh-card-p" style="color: #BFC7D2; font-size: 0.8125rem;">{{ $step.Content }}</div>
+      </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}
+
+<!-- Fallback / Additional Markdown Content (when a service is written as a single .md file or has extra body prose) -->
+{{- if .Content -}}
+<section style="background: #0C0E11; padding: 4.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+  <div class="dh-container" style="max-width: 860px;">
+    <div class="dh-prose">{{ .Content }}</div>
+  </div>
+</section>
+{{- end -}}
+
+<!-- Section 4: Conversion Consultation CTA -->
+<section class="dh-cta-sec" style="background: #0B0D10;">
+  <div class="dh-container">
+    <div class="dh-cta-card" style="background: #14171C;">
+      <div class="dh-glow" style="width: 450px; height: 350px; right: -40px; top: -60px; background: rgba(157, 209, 255, 0.12);"></div>
+      <div class="dh-cta-content" style="max-width: 620px;">
+        <div class="dh-eyebrow-mono dh-eyebrow-mono--soft">
+          <span>{{ .Params.ctaEyebrow | default "[ READY TO ENGAGE ]" }}</span>
+        </div>
+        <h2 class="dh-cta-h2">{{ .Params.ctaTitle | default (printf "Ready to Build with %s?" .Title) }}</h2>
+        <p class="dh-cta-p">{{ .Params.ctaDescription | default "Partner with DevHorizon's engineering team for structured sprint delivery and production-grade architecture." }}</p>
+        {{- with .Params.ctaTrustItems -}}
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--dh-font-mono); font-size: 0.75rem; color: #89929B;">
+          {{- range $i, $t := . -}}
+            {{- if gt $i 0 -}}<span>•</span>{{- end -}}
+            <span>{{ $t }}</span>
+          {{- end -}}
+        </div>
+        {{- end -}}
+      </div>
+      <div class="dh-cta-actions">
+        <a href="{{ $quoteUrl }}" class="dh-btn-white" style="padding: 15px 28px;">
+          <span>{{ .Params.ctaPrimary | default (.Params.primaryCta | default "Start Project") }}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        {{- $secUrl := .Params.ctaSecondaryUrl | default "/get-quote/" -}}
+        <a href="{{ $secUrl }}" class="dh-btn-dark" style="padding: 15px 24px;">
+          <span>{{ .Params.ctaSecondary | default "Consult Engineering" }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
