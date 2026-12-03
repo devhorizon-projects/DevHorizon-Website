@@ -36,7 +36,18 @@
     </div>
 
     <div class="dh-home-emblem-stage">
-      <img src="{{ .Site.Params.logo | default "/assets/devhorizon-emblem-transparent.png" }}" alt="DevHorizon Studio Emblem" class="dh-home-emblem-img">
+      {{ $emblem := resources.Get "images/devhorizon-emblem-transparent.png" }}
+      {{ if $emblem }}
+        {{ $w360 := $emblem.Resize "360x webp q82" }}
+        {{ $w480 := $emblem.Resize "480x webp q82" }}
+        {{ $w720 := $emblem.Resize "720x webp q82" }}
+        {{ $w960 := $emblem.Resize "960x webp q82" }}
+        {{ $pngFallback := $emblem.Resize "480x png" }}
+        <picture>
+          <source type="image/webp" srcset="{{ $w360.RelPermalink }} 360w, {{ $w480.RelPermalink }} 480w, {{ $w720.RelPermalink }} 720w, {{ $w960.RelPermalink }} 960w" sizes="(max-width: 1023px) calc(100vw - 3rem), 480px">
+          <img src="{{ $pngFallback.RelPermalink }}" alt="DevHorizon Studio Emblem" class="dh-home-emblem-img" width="480" height="279" decoding="sync" fetchpriority="high">
+        </picture>
+      {{ end }}
     </div>
   </div>
 </section>

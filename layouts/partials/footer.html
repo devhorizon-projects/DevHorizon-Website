@@ -5,7 +5,15 @@
       <!-- Col 1: Brand -->
       <div class="dh-footer-brand">
         <a href="/" class="dh-footer-logo">
-          <img src="{{ .Site.Params.logo | default "/assets/devhorizon-emblem-transparent.png" }}" alt="DevHorizon Emblem" class="dh-footer-emblem">
+          {{- $emblem := resources.Get "images/devhorizon-emblem-transparent.png" -}}
+          {{- if $emblem -}}
+            {{- $footerWebp := $emblem.Resize "130x76 webp q85" -}}
+            {{- $footerPng := $emblem.Resize "130x76 png" -}}
+            <picture>
+              <source type="image/webp" srcset="{{ $footerWebp.RelPermalink }}">
+              <img src="{{ $footerPng.RelPermalink }}" alt="DevHorizon Emblem" class="dh-footer-emblem" width="65" height="38" loading="lazy" decoding="async">
+            </picture>
+          {{- end -}}
           <span class="dh-footer-wordmark">DevHorizon</span>
           <span class="dh-footer-sub">TECHNOLOGIES</span>
         </a>

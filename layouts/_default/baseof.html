@@ -9,14 +9,31 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon.png">
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  {{ if .IsHome }}
+    {{ $emblem := resources.Get "images/devhorizon-emblem-transparent.png" }}
+    {{ if $emblem }}
+      {{ $w360 := $emblem.Resize "360x webp q82" }}
+      {{ $w480 := $emblem.Resize "480x webp q82" }}
+      {{ $w720 := $emblem.Resize "720x webp q82" }}
+      {{ $w960 := $emblem.Resize "960x webp q82" }}
+      <link rel="preload" as="image" type="image/webp" href="{{ $w480.RelPermalink }}" imagesrcset="{{ $w360.RelPermalink }} 360w, {{ $w480.RelPermalink }} 480w, {{ $w720.RelPermalink }} 720w, {{ $w960.RelPermalink }} 960w" imagesizes="(max-width: 1023px) calc(100vw - 3rem), 480px" fetchpriority="high">
+    {{ end }}
+  {{ end }}
+
+  <!-- Critical Above-the-Fold CSS -->
+  {{ $critical := resources.Get "css/critical.css" | resources.Minify }}
+  <style>{{ $critical.Content | safeCSS }}</style>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"></noscript>
 
-  <!-- DLS Stylesheet via Hugo Pipes -->
+  <!-- Full DLS Stylesheet via Hugo Pipes (non-blocking, fingerprinted) -->
   {{ $css := resources.Get "css/dls.css" | resources.Minify | resources.Fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <link rel="preload" as="style" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}"></noscript>
 </head>
 <body class="dh-body">
   {{ partial "header.html" . }}
@@ -26,5 +43,6 @@
   </main>
 
   {{ partial "footer.html" . }}
+  <script src="/js/nav.js" defer></script>
 </body>
 </html>

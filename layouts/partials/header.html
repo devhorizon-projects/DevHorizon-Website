@@ -4,7 +4,15 @@
   <div class="dh-container dh-header-inner">
     <!-- Brand Logo -->
     <a href="/" class="dh-logo-link" aria-label="DevHorizon Home">
-      <img src="{{ .Site.Params.logo | default "/assets/devhorizon-emblem-transparent.png" }}" alt="DevHorizon Emblem" class="dh-logo-emblem">
+      {{- $emblem := resources.Get "images/devhorizon-emblem-transparent.png" -}}
+      {{- if $emblem -}}
+        {{- $logoWebp := $emblem.Resize "124x72 webp q85" -}}
+        {{- $logoPng := $emblem.Resize "124x72 png" -}}
+        <picture>
+          <source type="image/webp" srcset="{{ $logoWebp.RelPermalink }}">
+          <img src="{{ $logoPng.RelPermalink }}" alt="DevHorizon Emblem" class="dh-logo-emblem" width="62" height="36" decoding="async">
+        </picture>
+      {{- end -}}
       <span class="dh-logo-wordmark">DevHorizon</span>
     </a>
 
@@ -76,17 +84,3 @@
     </div>
   </div>
 </header>
-<script>
-function toggleMobileNav(btn) {
-  var menu = document.getElementById('dh-mobile-menu');
-  if (!menu) return;
-  var open = menu.hasAttribute('hidden');
-  if (open) {
-    menu.removeAttribute('hidden');
-    btn.setAttribute('aria-expanded', 'true');
-  } else {
-    menu.setAttribute('hidden', '');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-}
-</script>
